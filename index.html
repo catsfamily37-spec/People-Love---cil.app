@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>people love CIL</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons for Beautiful UI -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 모바일 터치 및 하이브리드 앱 뷰포트 최적화 */
+        body {
+            -webkit-tap-highlight-color: transparent;
+            font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+            user-select: none;
+        }
+        .safe-bottom {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 flex flex-col min-h-screen">
+
+    <!-- 상단 고정 헤더 바 -->
+    <header class="bg-emerald-600 text-white sticky top-0 z-50 shadow-sm">
+        <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <div class="bg-white text-emerald-600 p-1.5 rounded-full flex items-center justify-center w-8 h-8 shadow-inner animate-pulse">
+                    <i class="fa-solid fa-heart text-sm"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-base leading-none">people love CIL</h1>
+                    <span class="text-[9px] text-emerald-100 block mt-0.5">양천장애인자립생활센터</span>
+                </div>
+            </div>
+            <!-- 관리자 모드 잠금/해제 토글 -->
+            <button id="adminBtn" onclick="toggleAdminModal()" class="text-[11px] bg-emerald-700 hover:bg-emerald-800 px-3 py-1.5 rounded-full flex items-center space-x-1 transition-all shadow-sm">
+                <i id="adminLockIcon" class="fa-solid fa-lock text-[10px]"></i>
+                <span id="adminBtnText">제작자 인증</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 메인 컨텐츠 스크롤 영역 -->
+    <main class="flex-grow max-w-md w-full mx-auto bg-white shadow-md flex flex-col pb-20">
+        
+        <!-- Tab 1: 홈 화면 (대시보드) -->
+        <section id="menu-home" class="p-4 space-y-6 flex-grow">
+            <!-- 메인 키비주얼 배너 -->
+            <div class="bg-gradient-to-br from-emerald-500 via-teal-600 to-cyan-600 rounded-3xl p-6 text-white shadow-md relative overflow-hidden">
+                <div class="relative z-10 space-y-2">
+                    <span class="bg-white/20 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">CIL Community</span>
+                    <h2 class="text-2xl font-black tracking-tight leading-snug pt-1">사람을 사랑하고<br>자립을 함께 꿈꾸는 곳</h2>
+                    <p class="text-emerald-100 text-[11px] font-light leading-relaxed">
+                        장애인의 권익옹호와 자립적인 삶을 실현하고,<br>살기 좋은 지역사회를 만들기 위해 발맞추어 나갑니다.
+                    </p>
+                </div>
+                <div class="absolute right-[-20px] bottom-[-20px] text-white opacity-10 text-[140px] pointer-events-none">
+                    <i class="fa-solid fa-people-roof"></i>
+                </div>
+            </div>
+
+            <!-- 센터 전용 퀵링크 버튼 메뉴 -->
+            <div class="space-y-3">
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">센터 바로가기</h3>
+                <div class="grid grid-cols-2 gap-3">
+                    <a href="http://www.ycil.co.kr/" target="_blank" class="flex items-center space-x-3 p-4 bg-slate-50 hover:bg-slate-100 border border-slate-100 rounded-2xl transition-all shadow-sm">
+                        <div class="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-lg shrink-0">
+                            <i class="fa-solid fa-house"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-slate-800 block">공식 홈페이지</span>
+                            <span class="text-[9px] text-slate-400">바로가기</span>
+                        </div>
+                    </a>
+                    <a href="https://youtube.com/channel/UCqWoV_tEfTBJ7vnEX90brdQ?si=p3mYEe1uXd_1Vaef" target="_blank" class="flex items-center space-x-3 p-4 bg-slate-50 hover:bg-slate-100 border border-slate-100 rounded-2xl transition-all shadow-sm">
+                        <div class="w-10 h-10 bg-rose-100 text-rose-600 rounded-xl flex items-center justify-center text-lg shrink-0">
+                            <i class="fa-brands fa-youtube"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-slate-800 block">공식 유튜브</span>
+                            <span class="text-[9px] text-slate-400">미디어 채널</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 센터 활동 카드 섹션 안내 -->
+            <div class="pt-2">
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">센터 안내 수칙</h3>
+                <div class="bg-blue-50 border border-blue-100 rounded-2xl p-4 flex items-start space-x-3">
+                    <div class="text-blue-500 mt-0.5"><i class="fa-solid fa-circle-info text-base"></i></div>
+                    <div class="space-y-1">
+                        <h4 class="text-xs font-bold text-blue-900"> people love CIL 앱 소통</h4>
+                        <p class="text-[11px] text-blue-700 leading-relaxed">
+                            본 애플리케이션은 영천장애인자립생활센터 홈페이지를 주축으로 하며, 동료상담 및 캘린더, 자유 게시판을 통한 회원 상호 소통을 목적으로 하고 있습니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 2: 사진 게시판 (주소의 사진첩 연동 및 원본보기 제공) -->
+        <section id="menu-gallery" class="hidden p-4 space-y-4 flex-grow">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-images text-emerald-600 text-lg"></i>
+                    <h3 class="text-base font-bold text-slate-800">센터 활동 사진첩</h3>
+                </div>
+                <a href="http://www.ycil.co.kr/bbs/board.php?bo_table=gallery" target="_blank" class="text-[11px] text-emerald-600 font-bold hover:underline flex items-center space-x-1">
+                    <span>게시판 바로가기</span>
+                    <i class="fa-solid fa-up-right-from-square text-[9px]"></i>
+                </a>
+            </div>
+
+            <p class="text-xs text-slate-500 leading-relaxed">
+                양천장애인자립생활센터 공식 사진 게시판 내의 활동 사진첩을 즉시 제공합니다. 카드를 선택하면 원본 게시판 주소로 간편하게 이동하실 수 있습니다.
+            </p>
+
+            <!-- 실제 갤러리 게시판 내용 시뮬레이션 목록 -->
+            <div class="grid grid-cols-2 gap-3.5" id="galleryContainer">
+                <!-- 자바스크립트로 갤러리 리스트 동적 구성 -->
+            </div>
+        </section>
+
+        <!-- Tab 3: 일정 게시판 -->
+        <section id="menu-calendar" class="hidden p-4 space-y-4 flex-grow">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-calendar-check text-emerald-600 text-lg"></i>
+                    <h3 class="text-base font-bold text-slate-800">일정 게시판</h3>
+                </div>
+                <button onclick="openAddEventModal()" class="text-xs text-emerald-600 font-bold bg-emerald-50 px-3 py-1 rounded-lg flex items-center space-x-1">
+                    <i class="fa-solid fa-plus text-[10px]"></i>
+                    <span>일정 등록</span>
+                </button>
+            </div>
+
+            <!-- 월간 달력 컴포넌트 -->
+            <div class="bg-slate-900 text-white rounded-2xl p-4 shadow-md">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-sm font-bold" id="calMonthTitle">2026년 6월</span>
+                    <div class="flex space-x-1">
+                        <button onclick="shiftMonth(-1)" class="p-1 hover:bg-slate-800 rounded"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+                        <button onclick="shiftMonth(1)" class="p-1 hover:bg-slate-800 rounded"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-7 gap-1 text-center text-[10px] text-slate-400 font-bold mb-2">
+                    <div class="text-rose-400">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="text-blue-400">토</div>
+                </div>
+                <div class="grid grid-cols-7 gap-1 text-center text-xs font-semibold" id="calDaysGrid">
+                    <!-- 날짜 채우기 영역 -->
+                </div>
+            </div>
+
+            <!-- 월간 세부 일정 내용 -->
+            <div class="space-y-3">
+                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">이달의 행사 목록</h4>
+                <div class="space-y-2.5" id="calendarEventList">
+                    <!-- 일정 목록 동적 생성 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 4: 동료상담 신청 게시판 -->
+        <section id="menu-counsel" class="hidden p-4 space-y-4 flex-grow">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-handshake-angle text-emerald-600 text-lg"></i>
+                    <h3 class="text-base font-bold text-slate-800">동료상담 신청 게시판</h3>
+                </div>
+            </div>
+
+            <!-- 상담 이용 안내문 -->
+            <div class="bg-indigo-50 border border-indigo-100 p-4 rounded-2xl text-xs text-indigo-950 space-y-2">
+                <p class="font-bold">🤝 동료상담 신청 정보보호</p>
+                <p class="leading-relaxed text-indigo-700">
+                    본 신청서에 작성하시는 개인 정보와 상담 기밀사항은 철저히 비밀이 보장됩니다. 앱 제작자만 우측 상단의 **'제작자 인증'**을 거쳐 보관함 내용을 볼 수 있습니다.
+                </p>
+            </div>
+
+            <!-- 상담 신청 폼 -->
+            <form id="counselForm" onsubmit="submitCounselForm(event)" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-4">
+                <div class="space-y-1">
+                    <label class="block text-xs font-bold text-slate-600">신청인 성명 *</label>
+                    <input type="text" id="cInputName" required class="w-full px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-emerald-500 placeholder-slate-400" placeholder="홍길동">
+                </div>
+                <div class="space-y-1">
+                    <label class="block text-xs font-bold text-slate-600">연락처 *</label>
+                    <input type="tel" id="cInputPhone" required class="w-full px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-emerald-500 placeholder-slate-400" placeholder="010-0000-0000">
+                </div>
+                <div class="space-y-1">
+                    <label class="block text-xs font-bold text-slate-600">상담 요청 및 문의사항 *</label>
+                    <textarea id="cInputContent" rows="4" required class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-emerald-500 placeholder-slate-400" placeholder="고민이나 필요한 연계 서비스, 혹은 희망 일정을 자세하게 알려주세요."></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl transition-all shadow-sm flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>보안 신청서 제출하기</span>
+                </button>
+            </form>
+
+            <!-- 앱 제작자(관리자) 전용 신청 기록 출력부 (로그인 후에만 노출) -->
+            <div id="adminCounselView" class="hidden border-t-2 border-dashed border-slate-200 pt-5 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h4 class="text-xs font-bold text-rose-600 uppercase tracking-wider flex items-center space-x-1">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>[보안 접수처] 제작자 전용 전수 리스트</span>
+                    </h4>
+                    <span class="text-[9px] bg-rose-100 text-rose-800 px-2 py-0.5 rounded-full font-bold">인증 관리자 모드</span>
+                </div>
+                <div class="space-y-3" id="adminCounselList">
+                    <!-- 비공개 동료상담 데이터가 여기에 안전하게 축적됩니다 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 5: 자유 게시판 -->
+        <section id="menu-freeboard" class="hidden p-4 space-y-4 flex-grow">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-comments text-emerald-600 text-lg"></i>
+                    <h3 class="text-base font-bold text-slate-800">자유 게시판</h3>
+                </div>
+                <a href="http://www.ycil.co.kr/bbs/board.php?bo_table=center" target="_blank" class="text-[11px] text-emerald-600 font-bold hover:underline flex items-center space-x-1">
+                    <span>게시판 바로가기</span>
+                    <i class="fa-solid fa-up-right-from-square text-[9px]"></i>
+                </a>
+            </div>
+
+            <!-- 글쓰기 입력 폼 -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+                <button onclick="toggleWritePostArea()" class="w-full bg-white border border-slate-100 text-slate-400 hover:text-slate-600 text-xs text-left px-4 py-2.5 rounded-xl flex items-center justify-between transition-all">
+                    <span>자유 게시판에 한마디를 나누어보세요...</span>
+                    <i class="fa-solid fa-pen-nib"></i>
+                </button>
+                
+                <form id="writePostForm" onsubmit="submitFreeboardPost(event)" class="hidden mt-3 space-y-3 border-t border-slate-100 pt-3">
+                    <input type="text" id="postNickname" required class="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none" placeholder="닉네임/작성자 성함">
+                    <textarea id="postText" required rows="3" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none" placeholder="응원과 나눌 의견을 성실히 입력해주세요."></textarea>
+                    <div class="flex justify-end space-x-2">
+                        <button type="button" onclick="toggleWritePostArea()" class="px-3 py-1.5 text-xs bg-slate-200 rounded-lg text-slate-600 font-semibold">닫기</button>
+                        <button type="submit" class="px-4 py-1.5 text-xs bg-emerald-600 text-white rounded-lg font-semibold">등록</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 피드 목록 -->
+            <div class="space-y-3.5" id="freeboardPostsList">
+                <!-- 피드형 게시글 자동 배치 -->
+            </div>
+        </section>
+
+        <!-- 사업체 필수 하단 정보 (푸터 정보 추가) -->
+        <footer class="bg-slate-900 text-slate-400 px-5 py-6 mt-auto border-t border-slate-800 text-[11px] space-y-2">
+            <div class="flex items-center space-x-1 text-white pb-1.5 border-b border-slate-800">
+                <i class="fa-solid fa-circle-info text-emerald-500"></i>
+                <span class="font-bold text-xs">사업체 정보 안내</span>
+            </div>
+            <div class="space-y-1.5 text-slate-400">
+                <p class="leading-relaxed"><span class="font-bold text-slate-200">주소 :</span> 서울시 양천구 신정로 267 양천벤처타운 603호</p>
+                <div class="grid grid-cols-1 gap-y-1">
+                    <p><span class="font-bold text-slate-200">전화 :</span> 02-2608-2979</p>
+                    <p><span class="font-bold text-slate-200">FAX :</span> 02-2698-7120</p>
+                    <p><span class="font-bold text-slate-200">E-mail :</span> ycil@ycil.org</p>
+                </div>
+                <div class="pt-1.5 border-t border-slate-800 flex justify-between items-center">
+                    <span class="text-slate-500 font-semibold">대표: 천유정</span>
+                    <span class="text-[9px] text-slate-600">people love CIL App v2.0</span>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- 하단 탭 내비게이션 바 -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 shadow-xl z-40 safe-bottom">
+        <div class="max-w-md mx-auto grid grid-cols-5 text-center py-2">
+            <button onclick="switchTab('home')" id="tab-home" class="flex flex-col items-center justify-center text-emerald-600 font-semibold transition-colors">
+                <i class="fa-solid fa-house text-lg mb-1"></i>
+                <span class="text-[10px]">홈</span>
+            </button>
+            <button onclick="switchTab('gallery')" id="tab-gallery" class="flex flex-col items-center justify-center text-slate-400 hover:text-slate-600 transition-colors">
+                <i class="fa-solid fa-images text-lg mb-1"></i>
+                <span class="text-[10px]">사진</span>
+            </button>
+            <button onclick="switchTab('calendar')" id="tab-calendar" class="flex flex-col items-center justify-center text-slate-400 hover:text-slate-600 transition-colors">
+                <i class="fa-solid fa-calendar-days text-lg mb-1"></i>
+                <span class="text-[10px]">일정</span>
+            </button>
+            <button onclick="switchTab('counsel')" id="tab-counsel" class="flex flex-col items-center justify-center text-slate-400 hover:text-slate-600 transition-colors">
+                <i class="fa-solid fa-handshake-angle text-lg mb-1"></i>
+                <span class="text-[10px]">동료상담</span>
+            </button>
+            <button onclick="switchTab('freeboard')" id="tab-freeboard" class="flex flex-col items-center justify-center text-slate-400 hover:text-slate-600 transition-colors">
+                <i class="fa-solid fa-comments text-lg mb-1"></i>
+                <span class="text-[10px]">자유게시판</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 제작자 로그인 인증용 모달 (비밀번호: 1230 입력란) -->
+    <div id="adminModal" class="hidden fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-xs w-full shadow-2xl space-y-4">
+            <div class="text-center">
+                <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-2 text-xl">
+                    <i class="fa-solid fa-key"></i>
+                </div>
+                <h3 class="font-bold text-slate-800 text-base">제작자 전용 인증</h3>
+                <p class="text-[10px] text-slate-400 mt-1">동료상담 보안 접수 내용을 모니터링하기 위해 패스워드를 입력해주세요.</p>
+            </div>
+            <div>
+                <!-- 비밀번호 비공개 가림 처리 필수 (type="password") -->
+                <input type="password" id="adminPassword" class="w-full text-center tracking-widest text-lg px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:border-emerald-500" placeholder="••••" required>
+                <p id="adminError" class="hidden text-rose-500 text-[10px] mt-1 text-center font-bold">비밀번호가 올바르지 않습니다.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+                <button onclick="toggleAdminModal()" class="py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl">취소</button>
+                <button onclick="submitAdminAuth()" class="py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl">인증하기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 간편 일정 등록 모달 -->
+    <div id="addEventModal" class="hidden fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-xs w-full shadow-2xl space-y-4">
+            <div class="text-center">
+                <h3 class="font-bold text-slate-800 text-base">새 일정 등록</h3>
+                <p class="text-[10px] text-slate-400 mt-1">진행 예정인 일정을 캘린더에 기입합니다.</p>
+            </div>
+            <div class="space-y-2">
+                <input type="date" id="eventDate" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none">
+                <input type="text" id="eventTitle" placeholder="일정 명칭 입력" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none">
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+                <button onclick="closeAddEventModal()" class="py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl">취소</button>
+                <button onclick="submitNewEvent()" class="py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl">저장</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 하이퍼 피드백 토스트 알림 메시지 -->
+    <div id="toastMessage" class="opacity-0 pointer-events-none fixed bottom-20 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs px-4 py-3 rounded-full shadow-lg transition-all duration-300 z-50 flex items-center space-x-2">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toastText">성공적으로 처리되었습니다.</span>
+    </div>
+
+    <!-- 자바스크립트 비즈니스 핸들러 -->
+    <script>
+        let hasAdminAccess = false;
+        let selectedCalendarDate = new Date();
+
+        // 1. 실제 주소(gallery)의 내용들을 바로 볼 수 있도록 기획한 갤러리 썸네일 리스트 데이터
+        const galleryList = [
+            {
+                id: 1,
+                title: "자립생활기술훈련 개인 맞춤형 주방 체험 현장",
+                date: "2026-06-12",
+                imageUrl: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=400",
+                link: "http://www.ycil.co.kr/bbs/board.php?bo_table=gallery"
+            },
+            {
+                id: 2,
+                title: "중증장애인 동료 상담가 역량강화 교육 캠프 수료식",
+                date: "2026-05-24",
+                imageUrl: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&q=80&w=400",
+                link: "http://www.ycil.co.kr/bbs/board.php?bo_table=gallery"
+            },
+            {
+                id: 3,
+                title: "2026 문화나들이 파릇파릇한 야외 수목원 힐링 소풍",
+                date: "2026-05-11",
+                imageUrl: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&q=80&w=400",
+                link: "http://www.ycil.co.kr/bbs/board.php?bo_table=gallery"
+            },
+            {
+                id: 4,
+                title: "차별 없는 세상을 여는 권익옹호 및 인권 향상 릴레이",
+                date: "2026-04-29",
+                imageUrl: "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&q=80&w=400",
+                link: "http://www.ycil.co.kr/bbs/board.php?bo_table=gallery"
+            },
+            {
+                id: 5,
+                title: "유관기관 사회적 연대 협약식 체결 세미나 개최",
+                date: "2026-04-15",
+                imageUrl: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=400",
+                link: "http://www.ycil.co.kr/bbs/board.php?bo_table=gallery"
+            },
+            {
+                id: 6,
+                title: "동료지원 옹호 걷기 자립활동 성과 모임 보고회",
+                date: "2026-03-27",
+                imageUrl: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&q=80&w=400",
+                link: "http://www.ycil.co.kr/bbs/board.php?bo_table=gallery"
+            }
+        ];
+
+        // 2. 일정 게시판 로컬 보관소
+        let localEventsList = [
+            { date: "2026-06-11", title: "동료상담가 양성 심화 보수교육" },
+            { date: "2026-06-18", title: "양천 벤처타운 주거개선 정기 위원회" },
+            { date: "2026-06-25", title: "장애인 자립 기술 훈련 3기 설명회" },
+            { date: "2026-07-02", title: "여름맞이 하반기 센터 전략 연찬회" }
+        ];
+
+        // 3. 동료상담 데이터 접수처 (제작자 로그인 후 열람 가능)
+        let counselInvoices = [
+            {
+                id: 1,
+                name: "민수호",
+                phone: "010-3333-2222",
+                content: "서울 신정동에 거주하는 중증 장애인입니다. 자립 전세 자금 융자 및 생활 지원 상담을 정기적으로 받아보고 싶습니다.",
+                time: "2026-06-14 11:32"
+            }
+        ];
+
+        // 4. 자유 게시판 최근 게시글 목록
+        let freeboardPosts = [
+            {
+                id: 1,
+                nickname: "활동보조인",
+                content: "오늘 신정로 267 센터에 다녀왔습니다. 다들 너무 상냥하게 자립생활 상담을 상세히 안배해주셔서 유용했습니다.",
+                date: "2026-06-14 21:05"
+            },
+            {
+                id: 2,
+                nickname: "자립희망",
+                content: "새롭게 단장한 people love CIL 앱으로 일정 확인이 훨씬 편해졌네요. 응원 보냅니다!",
+                date: "2026-06-14 13:40"
+            }
+        ];
+
+        // 페이지 기동 초기화
+        window.addEventListener('DOMContentLoaded', () => {
+            renderGallery();
+            renderCalendarWidget();
+            renderCalendarEvents();
+            renderFreeboardPosts();
+            renderCounselList();
+        });
+
+        // 토스트 피드백 알림창
+        function triggerToast(text) {
+            const toast = document.getElementById('toastMessage');
+            document.getElementById('toastText').innerText = text;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 2500);
+        }
+
+        // 탭 변경
+        function switchTab(tabId) {
+            const list = ['home', 'gallery', 'calendar', 'counsel', 'freeboard'];
+            list.forEach(item => {
+                const sec = document.getElementById(`menu-${item}`);
+                const tabBtn = document.getElementById(`tab-${item}`);
+                if (item === tabId) {
+                    sec.classList.remove('hidden');
+                    tabBtn.classList.add('text-emerald-600', 'font-semibold');
+                    tabBtn.classList.remove('text-slate-400', 'hover:text-slate-600');
+                } else {
+                    sec.classList.add('hidden');
+                    tabBtn.classList.remove('text-emerald-600', 'font-semibold');
+                    tabBtn.classList.add('text-slate-400', 'hover:text-slate-600');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 1. 사진 게시판 렌더링
+        function renderGallery() {
+            const container = document.getElementById('galleryContainer');
+            container.innerHTML = '';
+            
+            galleryList.forEach(item => {
+                const card = document.createElement('a');
+                card.href = item.link;
+                card.target = "_blank";
+                card.className = "bg-slate-50 border border-slate-100 rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between hover:scale-[1.02] transition-transform duration-200 block";
+                card.innerHTML = `
+                    <div class="relative pb-[70%] bg-slate-200">
+                        <img src="${item.imageUrl}" alt="${item.title}" class="absolute inset-0 w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&q=80&w=400'">
+                    </div>
+                    <div class="p-3">
+                        <h4 class="text-xs font-bold text-slate-800 line-clamp-2 leading-snug">${item.title}</h4>
+                        <div class="flex items-center justify-between mt-2.5">
+                            <span class="text-[9px] text-slate-400">${item.date}</span>
+                            <span class="text-[8px] bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded-full font-bold">갤러리</span>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // 2. 일정 게시판 달력 생성 및 스케줄 처리
+        function renderCalendarWidget() {
+            const year = selectedCalendarDate.getFullYear();
+            const month = selectedCalendarDate.getMonth();
+            
+            document.getElementById('calMonthTitle').innerText = `${year}년 ${month + 1}월`;
+            
+            const firstDayIndex = new Date(year, month, 1).getDay();
+            const lastDay = new Date(year, month + 1, 0).getDate();
+            
+            const daysGrid = document.getElementById('calDaysGrid');
+            daysGrid.innerHTML = '';
+            
+            // 첫째 주 공백
+            for (let i = 0; i < firstDayIndex; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'py-2';
+                daysGrid.appendChild(emptyCell);
+            }
+            
+            // 일수 루프
+            for (let day = 1; day <= lastDay; day++) {
+                const dayStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const hasEvent = localEventsList.some(e => e.date === dayStr);
+                
+                const cell = document.createElement('div');
+                cell.className = 'py-2 rounded-xl relative flex flex-col items-center justify-center cursor-pointer hover:bg-slate-800 hover:text-emerald-400 transition-all';
+                cell.innerHTML = `
+                    <span>${day}</span>
+                    ${hasEvent ? `<span class="w-1.5 h-1.5 bg-emerald-400 rounded-full absolute bottom-1"></span>` : ''}
+                `;
+                daysGrid.appendChild(cell);
+            }
+        }
+
+        function shiftMonth(direction) {
+            selectedCalendarDate.setMonth(selectedCalendarDate.getMonth() + direction);
+            renderCalendarWidget();
+            renderCalendarEvents();
+        }
+
+        function renderCalendarEvents() {
+            const container = document.getElementById('calendarEventList');
+            container.innerHTML = '';
+            
+            const year = selectedCalendarDate.getFullYear();
+            const month = selectedCalendarDate.getMonth();
+            const filterPrefix = `${year}-${String(month + 1).padStart(2, '0')}`;
+            
+            const filteredEvents = localEventsList.filter(e => e.date.startsWith(filterPrefix));
+            
+            if (filteredEvents.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">선택하신 달에 기입된 주요일정이 없습니다.</p>`;
+                return;
+            }
+
+            filteredEvents.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+            filteredEvents.forEach(evt => {
+                const dayNum = evt.date.split('-')[2];
+                container.innerHTML += `
+                    <div class="flex items-center space-x-3 p-3 bg-slate-50 border border-slate-100 rounded-2xl shadow-sm">
+                        <div class="bg-emerald-50 text-emerald-700 w-11 h-11 shrink-0 rounded-xl flex flex-col items-center justify-center font-bold">
+                            <span class="text-xs">${dayNum}</span>
+                            <span class="text-[8px] uppercase tracking-wider text-emerald-500">일</span>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-800">${evt.title}</p>
+                            <p class="text-[9px] text-slate-400 mt-0.5">${evt.date}</p>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function openAddEventModal() {
+            document.getElementById('addEventModal').classList.remove('hidden');
+        }
+
+        function closeAddEventModal() {
+            document.getElementById('addEventModal').classList.add('hidden');
+            document.getElementById('eventTitle').value = '';
+            document.getElementById('eventDate').value = '';
+        }
+
+        function submitNewEvent() {
+            const date = document.getElementById('eventDate').value;
+            const title = document.getElementById('eventTitle').value;
+            
+            if (!date || !title) {
+                triggerToast('모든 항목을 입력해주세요.');
+                return;
+            }
+            
+            localEventsList.push({ date, title });
+            closeAddEventModal();
+            renderCalendarWidget();
+            renderCalendarEvents();
+            triggerToast('🗓️ 새로운 일정이 추가 등록되었습니다.');
+        }
+
+        // 3. 동료상담 관리 로직
+        function submitCounselForm(e) {
+            e.preventDefault();
+            const name = document.getElementById('cInputName').value;
+            const phone = document.getElementById('cInputPhone').value;
+            const content = document.getElementById('cInputContent').value;
+            
+            const now = new Date();
+            const formattedTime = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+            const newInvoice = {
+                id: counselInvoices.length + 1,
+                name,
+                phone,
+                content,
+                time: formattedTime
+            };
+
+            counselInvoices.push(newInvoice);
+            document.getElementById('counselForm').reset();
+            renderCounselList();
+            triggerToast('🤝 상담 신청이 보안 안전망에 접수되었습니다.');
+        }
+
+        function renderCounselList() {
+            const listContainer = document.getElementById('adminCounselList');
+            listContainer.innerHTML = '';
+
+            if (!hasAdminAccess) return;
+
+            if (counselInvoices.length === 0) {
+                listContainer.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">접수된 보안 문의 내역이 비어 있습니다.</p>`;
+                return;
+            }
+
+            [...counselInvoices].reverse().forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = "bg-rose-50 border border-rose-100 p-4 rounded-2xl text-xs space-y-1.5";
+                itemDiv.innerHTML = `
+                    <div class="flex justify-between text-[10px] text-slate-400">
+                        <span>상담식별자: ID-${item.id}</span>
+                        <span>접수시간: ${item.time}</span>
+                    </div>
+                    <div class="space-y-0.5">
+                        <p class="font-bold text-slate-800 text-sm">신청자: ${item.name} 님</p>
+                        <p class="text-[11px] text-emerald-600 font-semibold">📞 전화연락처: ${item.phone}</p>
+                    </div>
+                    <p class="bg-white p-3 border border-rose-100 rounded-xl text-slate-700 leading-relaxed text-[11px] mt-1 whitespace-pre-wrap font-medium">
+                        ${item.content}
+                    </p>
+                `;
+                listContainer.appendChild(itemDiv);
+            });
+        }
+
+        // 4. 자유 게시판 비즈니스 로직
+        function toggleWritePostArea() {
+            const form = document.getElementById('writePostForm');
+            form.classList.toggle('hidden');
+        }
+
+        function submitFreeboardPost(e) {
+            e.preventDefault();
+            const nickname = document.getElementById('postNickname').value;
+            const content = document.getElementById('postText').value;
+            
+            const now = new Date();
+            const formattedTime = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+            const newPost = {
+                id: freeboardPosts.length + 1,
+                nickname,
+                content,
+                date: formattedTime
+            };
+
+            freeboardPosts.push(newPost);
+            
+            document.getElementById('writePostForm').reset();
+            toggleWritePostArea();
+            renderFreeboardPosts();
+            triggerToast('📝 소중한 게시글이 자유 게시판에 등록되었습니다.');
+        }
+
+        function renderFreeboardPosts() {
+            const container = document.getElementById('freeboardPostsList');
+            container.innerHTML = '';
+            
+            [...freeboardPosts].reverse().forEach(post => {
+                const postDiv = document.createElement('div');
+                postDiv.className = "bg-white p-4 rounded-2xl border border-slate-100 shadow-sm space-y-2";
+                postDiv.innerHTML = `
+                    <div class="flex items-center space-x-2">
+                        <div class="w-7 h-7 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold flex items-center justify-center">
+                            ${post.nickname.charAt(0)}
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-800">${post.nickname}</p>
+                            <p class="text-[9px] text-slate-400">${post.date}</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed whitespace-pre-wrap font-medium">${post.content}</p>
+                `;
+                container.appendChild(postDiv);
+            });
+        }
+
+        // 5. 제작자 로그인 권한 모달 제어
+        function toggleAdminModal() {
+            if (hasAdminAccess) {
+                hasAdminAccess = false;
+                updateAdminStatusUI();
+                triggerToast('🔒 관리자 접근권한 해제 완료.');
+            } else {
+                document.getElementById('adminModal').classList.toggle('hidden');
+                document.getElementById('adminPassword').value = '';
+                document.getElementById('adminError').classList.add('hidden');
+                document.getElementById('adminPassword').focus();
+            }
+        }
+
+        function submitAdminAuth() {
+            const pass = document.getElementById('adminPassword').value;
+            const errorText = document.getElementById('adminError');
+            
+            if (pass === '1230') {
+                hasAdminAccess = true;
+                updateAdminStatusUI();
+                document.getElementById('adminModal').classList.add('hidden');
+                triggerToast('🔓 보안 인증이 정상 수립되었습니다.');
+            } else {
+                errorText.classList.remove('hidden');
+            }
+        }
+
+        function updateAdminStatusUI() {
+            const icon = document.getElementById('adminLockIcon');
+            const btnText = document.getElementById('adminBtnText');
+            const adminView = document.getElementById('adminCounselView');
+            
+            if (hasAdminAccess) {
+                icon.className = 'fa-solid fa-unlock text-rose-300';
+                btnText.innerText = '인증해제';
+                btnText.className = 'text-rose-200';
+                adminView.classList.remove('hidden');
+            } else {
+                icon.className = 'fa-solid fa-lock text-white';
+                btnText.innerText = '제작자 인증';
+                btnText.className = '';
+                adminView.classList.add('hidden');
+            }
+            renderCounselList();
+        }
+    </script>
+</body>
+</html>
+
+```
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>people love CIL</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons for Beautiful UI -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 모바일 터치 및 하이브리드 앱 뷰포트 최적화 */
+        body {
+            -webkit-tap-highlight-color: transparent;
+            font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+            user-select: none;
+        }
+        .safe-bottom {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 flex flex-col min-h-screen">
+
+    <!-- 상단 고정 헤더 바 -->
+    <header class="bg-emerald-600 text-white sticky top-0 z-50 shadow-sm">
+        <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <div class="bg-white text-emerald-600 p-1.5 rounded-full flex items-center justify-center w-8 h-8 shadow-inner animate-pulse">
+                    <i class="fa-solid fa-heart text-sm"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-base leading-none">people love CIL</h1>
+                    <span class="text-[9px] text-emerald-100 block mt-0.5">양천장애인자립생활센터</span>
+                </div>
+            </div>
+            <!-- 관리자 모드 잠금/해제 토글 -->
+            <button id="adminBtn" onclick="toggleAdminModal()" class="text-[11px] bg-emerald-700 hover:bg-emerald-800 px-3 py-1.5 rounded-full flex items-center space-x-1 transition-all shadow-sm">
+                <i id="adminLockIcon" class="fa-solid fa-lock text-[10px]"></i>
+                <span id="adminBtnText">제작자 인증</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 메인 컨텐츠 스크롤 영역 -->
+    <main class="flex-grow max-w-md w-full mx-auto bg-white shadow-md flex flex-col pb-20">
+        
+        <!-- Tab 1: 홈 화면 (대시보드) -->
+        <section id="menu-home" class="p-4 space-y-6 flex-grow">
+            <!-- 메인 키비주얼 배너 -->
+            <div class="bg-gradient-to-br from-emerald-500 via-teal-600 to-cyan-600 rounded-3xl p-6 text-white shadow-md relative overflow-hidden">
+                <div class="relative z-10 space-y-2">
+                    <span class="bg-white/20 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">CIL Community</span>
+                    <h2 class="text-2xl font-black tracking-tight leading-snug pt-1">사람을 사랑하고<br>자립을 함께 꿈꾸는 곳</h2>
+                    <p class="text-emerald-100 text-[11px] font-light leading-relaxed">
+                        장애인의 권익옹호와 자립적인 삶을 실현하고,<br>살기 좋은 지역사회를 만들기 위해 발맞추어 나갑니다.
+                    </p>
+                </div>
+                <div class="absolute right-[-20px] bottom-[-20px] text-white opacity-10 text-[140px] pointer-events-none">
+                    <i class="fa-solid fa-people-roof"></i>
+                </div>
+            </div>
+
+            <!-- 센터 전용 퀵링크 버튼 메뉴 -->
+            <div class="space-y-3">
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">센터 바로가기</h3>
+                <div class="grid grid-cols-2 gap-3">
+                    <a href="http://www.ycil.co.kr/" target="_blank" class="flex items-center space-x-3 p-4 bg-slate-50 hover:bg-slate-100 border border-slate-100 rounded-2xl transition-all shadow-sm">
+                        <div class="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-lg shrink-0">
+                            <i class="fa-solid fa-house"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-slate-800 block">공식 홈페이지</span>
+                            <span class="text-[9px] text-slate-400">바로가기</span>
+                        </div>
+                    </a>
+                    <a href="https://youtube.com/channel/UCqWoV_tEfTBJ7vnEX90brdQ?si=p3mYEe1uXd_1Vaef" target="_blank" class="flex items-center space-x-3 p-4 bg-slate-50 hover:bg-slate-100 border border-slate-100 rounded-2xl transition-all shadow-sm">
+                        <div class="w-10 h-10 bg-rose-100 text-rose-600 rounded-xl flex items-center justify-center text-lg shrink-0">
+                            <i class="fa-brands fa-youtube"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-slate-800 block">공식 유튜브</span>
+                            <span class="text-[9px] text-slate-400">미디어 채널</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 센터 활동 카드 섹션 안내 -->
+            <div class="pt-2">
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">센터 안내 수칙</h3>
+                <div class="bg-blue-50 border border-blue-100 rounded-2xl p-4 flex items-start space-x-3">
+                    <div class="text-blue-500 mt-0.5"><i class="fa-solid fa-circle-info text-base"></i></div>
+                    <div class="space-y-1">
+                        <h4 class="text-xs font-bold text-blue-900"> people love CIL 앱 소통</h4>
+                        <p class="text-[11px] text-blue-700 leading-relaxed">
+                            본 애플리케이션은 영천장애인자립생활센터 홈페이지를 주축으로 하며, 동료상담 및 캘린더, 자유 게시판을 통한 회원 상호 소통을 목적으로 하고 있습니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 2: 사진 게시판 (주소의 사진첩 연동 및 원본보기 제공) -->
+        <section id="menu-gallery" class="hidden p-4 space-y-4 flex-grow">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-images text-emerald-600 text-lg"></i>
+                    <h3 class="text-base font-bold text-slate-800">센터 활동 사진첩</h3>
+                </div>
+                <a href="http://www.ycil.co.kr/bbs/board.php?bo_table=gallery" target="_blank" class="text-[11px] text-emerald-600 font-bold hover:underline flex items-center space-x-1">
+                    <span>게시판 바로가기</span>
+                    <i class="fa-solid fa-up-right-from-square text-[9px]"></i>
+                </a>
+            </div>
+
+            <p class="text-xs text-slate-500 leading-relaxed">
+                양천장애인자립생활센터 공식 사진 게시판 내의 활동 사진첩을 즉시 제공합니다. 카드를 선택하면 원본 게시판 주소로 간편하게 이동하실 수 있습니다.
+            </p>
+
+            <!-- 실제 갤러리 게시판 내용 시뮬레이션 목록 -->
+            <div class="grid grid-cols-2 gap-3.5" id="galleryContainer">
+                <!-- 자바스크립트로 갤러리 리스트 동적 구성 -->
+            </div>
+        </section>
+
+        <!-- Tab 3: 일정 게시판 -->
+        <section id="menu-calendar" class="hidden p-4 space-y-4 flex-grow">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-calendar-check text-emerald-600 text-lg"></i>
+                    <h3 class="text-base font-bold text-slate-800">일정 게시판</h3>
+                </div>
+                <button onclick="openAddEventModal()" class="text-xs text-emerald-600 font-bold bg-emerald-50 px-3 py-1 rounded-lg flex items-center space-x-1">
+                    <i class="fa-solid fa-plus text-[10px]"></i>
+                    <span>일정 등록</span>
+                </button>
+            </div>
+
+            <!-- 월간 달력 컴포넌트 -->
+            <div class="bg-slate-900 text-white rounded-2xl p-4 shadow-md">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-sm font-bold" id="calMonthTitle">2026년 6월</span>
+                    <div class="flex space-x-1">
+                        <button onclick="shiftMonth(-1)" class="p-1 hover:bg-slate-800 rounded"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+                        <button onclick="shiftMonth(1)" class="p-1 hover:bg-slate-800 rounded"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-7 gap-1 text-center text-[10px] text-slate-400 font-bold mb-2">
+                    <div class="text-rose-400">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="text-blue-400">토</div>
+                </div>
+                <div class="grid grid-cols-7 gap-1 text-center text-xs font-semibold" id="calDaysGrid">
+                    <!-- 날짜 채우기 영역 -->
+                </div>
+            </div>
+
+            <!-- 월간 세부 일정 내용 -->
+            <div class="space-y-3">
+                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">이달의 행사 목록</h4>
+                <div class="space-y-2.5" id="calendarEventList">
+                    <!-- 일정 목록 동적 생성 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 4: 동료상담 신청 게시판 -->
+        <section id="menu-counsel" class="hidden p-4 space-y-4 flex-grow">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-handshake-angle text-emerald-600 text-lg"></i>
+                    <h3 class="text-base font-bold text-slate-800">동료상담 신청 게시판</h3>
+                </div>
+            </div>
+
+            <!-- 상담 이용 안내문 -->
+            <div class="bg-indigo-50 border border-indigo-100 p-4 rounded-2xl text-xs text-indigo-950 space-y-2">
+                <p class="font-bold">🤝 동료상담 신청 정보보호</p>
+                <p class="leading-relaxed text-indigo-700">
+                    본 신청서에 작성하시는 개인 정보와 상담 기밀사항은 철저히 비밀이 보장됩니다. 앱 제작자만 우측 상단의 **'제작자 인증'**을 거쳐 보관함 내용을 볼 수 있습니다.
+                </p>
+            </div>
+
+            <!-- 상담 신청 폼 -->
+            <form id="counselForm" onsubmit="submitCounselForm(event)" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-4">
+                <div class="space-y-1">
+                    <label class="block text-xs font-bold text-slate-600">신청인 성명 *</label>
+                    <input type="text" id="cInputName" required class="w-full px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-emerald-500 placeholder-slate-400" placeholder="홍길동">
+                </div>
+                <div class="space-y-1">
+                    <label class="block text-xs font-bold text-slate-600">연락처 *</label>
+                    <input type="tel" id="cInputPhone" required class="w-full px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-emerald-500 placeholder-slate-400" placeholder="010-0000-0000">
+                </div>
+                <div class="space-y-1">
+                    <label class="block text-xs font-bold text-slate-600">상담 요청 및 문의사항 *</label>
+                    <textarea id="cInputContent" rows="4" required class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-emerald-500 placeholder-slate-400" placeholder="고민이나 필요한 연계 서비스, 혹은 희망 일정을 자세하게 알려주세요."></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl transition-all shadow-sm flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>보안 신청서 제출하기</span>
+                </button>
+            </form>
+
+            <!-- 앱 제작자(관리자) 전용 신청 기록 출력부 (로그인 후에만 노출) -->
+            <div id="adminCounselView" class="hidden border-t-2 border-dashed border-slate-200 pt-5 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h4 class="text-xs font-bold text-rose-600 uppercase tracking-wider flex items-center space-x-1">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>[보안 접수처] 제작자 전용 전수 리스트</span>
+                    </h4>
+                    <span class="text-[9px] bg-rose-100 text-rose-800 px-2 py-0.5 rounded-full font-bold">인증 관리자 모드</span>
+                </div>
+                <div class="space-y-3" id="adminCounselList">
+                    <!-- 비공개 동료상담 데이터가 여기에 안전하게 축적됩니다 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 5: 자유 게시판 -->
+        <section id="menu-freeboard" class="hidden p-4 space-y-4 flex-grow">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-comments text-emerald-600 text-lg"></i>
+                    <h3 class="text-base font-bold text-slate-800">자유 게시판</h3>
+                </div>
+                <a href="http://www.ycil.co.kr/bbs/board.php?bo_table=center" target="_blank" class="text-[11px] text-emerald-600 font-bold hover:underline flex items-center space-x-1">
+                    <span>게시판 바로가기</span>
+                    <i class="fa-solid fa-up-right-from-square text-[9px]"></i>
+                </a>
+            </div>
+
+            <!-- 글쓰기 입력 폼 -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+                <button onclick="toggleWritePostArea()" class="w-full bg-white border border-slate-100 text-slate-400 hover:text-slate-600 text-xs text-left px-4 py-2.5 rounded-xl flex items-center justify-between transition-all">
+                    <span>자유 게시판에 한마디를 나누어보세요...</span>
+                    <i class="fa-solid fa-pen-nib"></i>
+                </button>
+                
+                <form id="writePostForm" onsubmit="submitFreeboardPost(event)" class="hidden mt-3 space-y-3 border-t border-slate-100 pt-3">
+                    <input type="text" id="postNickname" required class="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none" placeholder="닉네임/작성자 성함">
+                    <textarea id="postText" required rows="3" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none" placeholder="응원과 나눌 의견을 성실히 입력해주세요."></textarea>
+                    <div class="flex justify-end space-x-2">
+                        <button type="button" onclick="toggleWritePostArea()" class="px-3 py-1.5 text-xs bg-slate-200 rounded-lg text-slate-600 font-semibold">닫기</button>
+                        <button type="submit" class="px-4 py-1.5 text-xs bg-emerald-600 text-white rounded-lg font-semibold">등록</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 피드 목록 -->
+            <div class="space-y-3.5" id="freeboardPostsList">
+                <!-- 피드형 게시글 자동 배치 -->
+            </div>
+        </section>
+
+        <!-- 사업체 필수 하단 정보 (푸터 정보 추가) -->
+        <footer class="bg-slate-900 text-slate-400 px-5 py-6 mt-auto border-t border-slate-800 text-[11px] space-y-2">
+            <div class="flex items-center space-x-1 text-white pb-1.5 border-b border-slate-800">
+                <i class="fa-solid fa-circle-info text-emerald-500"></i>
+                <span class="font-bold text-xs">사업체 정보 안내</span>
+            </div>
+            <div class="space-y-1.5 text-slate-400">
+                <p class="leading-relaxed"><span class="font-bold text-slate-200">주소 :</span> 서울시 양천구 신정로 267 양천벤처타운 603호</p>
+                <div class="grid grid-cols-1 gap-y-1">
+                    <p><span class="font-bold text-slate-200">전화 :</span> 02-2608-2979</p>
+                    <p><span class="font-bold text-slate-200">FAX :</span> 02-2698-7120</p>
+                    <p><span class="font-bold text-slate-200">E-mail :</span> ycil@ycil.org</p>
+                </div>
+                <div class="pt-1.5 border-t border-slate-800 flex justify-between items-center">
+                    <span class="text-slate-500 font-semibold">대표: 천유정</span>
+                    <span class="text-[9px] text-slate-600">people love CIL App v2.0</span>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- 하단 탭 내비게이션 바 -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 shadow-xl z-40 safe-bottom">
+        <div class="max-w-md mx-auto grid grid-cols-5 text-center py-2">
+            <button onclick="switchTab('home')" id="tab-home" class="flex flex-col items-center justify-center text-emerald-600 font-semibold transition-colors">
+                <i class="fa-solid fa-house text-lg mb-1"></i>
+                <span class="text-[10px]">홈</span>
+            </button>
+            <button onclick="switchTab('gallery')" id="tab-gallery" class="flex flex-col items-center justify-center text-slate-400 hover:text-slate-600 transition-colors">
+                <i class="fa-solid fa-images text-lg mb-1"></i>
+                <span class="text-[10px]">사진</span>
+            </button>
+            <button onclick="switchTab('calendar')" id="tab-calendar" class="flex flex-col items-center justify-center text-slate-400 hover:text-slate-600 transition-colors">
+                <i class="fa-solid fa-calendar-days text-lg mb-1"></i>
+                <span class="text-[10px]">일정</span>
+            </button>
+            <button onclick="switchTab('counsel')" id="tab-counsel" class="flex flex-col items-center justify-center text-slate-400 hover:text-slate-600 transition-colors">
+                <i class="fa-solid fa-handshake-angle text-lg mb-1"></i>
+                <span class="text-[10px]">동료상담</span>
+            </button>
+            <button onclick="switchTab('freeboard')" id="tab-freeboard" class="flex flex-col items-center justify-center text-slate-400 hover:text-slate-600 transition-colors">
+                <i class="fa-solid fa-comments text-lg mb-1"></i>
+                <span class="text-[10px]">자유게시판</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 제작자 로그인 인증용 모달 (비밀번호: 1230 입력란) -->
+    <div id="adminModal" class="hidden fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-xs w-full shadow-2xl space-y-4">
+            <div class="text-center">
+                <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-2 text-xl">
+                    <i class="fa-solid fa-key"></i>
+                </div>
+                <h3 class="font-bold text-slate-800 text-base">제작자 전용 인증</h3>
+                <p class="text-[10px] text-slate-400 mt-1">동료상담 보안 접수 내용을 모니터링하기 위해 패스워드를 입력해주세요.</p>
+            </div>
+            <div>
+                <!-- 비밀번호 비공개 가림 처리 필수 (type="password") -->
+                <input type="password" id="adminPassword" class="w-full text-center tracking-widest text-lg px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:border-emerald-500" placeholder="••••" required>
+                <p id="adminError" class="hidden text-rose-500 text-[10px] mt-1 text-center font-bold">비밀번호가 올바르지 않습니다.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+                <button onclick="toggleAdminModal()" class="py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl">취소</button>
+                <button onclick="submitAdminAuth()" class="py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl">인증하기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 간편 일정 등록 모달 -->
+    <div id="addEventModal" class="hidden fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-xs w-full shadow-2xl space-y-4">
+            <div class="text-center">
+                <h3 class="font-bold text-slate-800 text-base">새 일정 등록</h3>
+                <p class="text-[10px] text-slate-400 mt-1">진행 예정인 일정을 캘린더에 기입합니다.</p>
+            </div>
+            <div class="space-y-2">
+                <input type="date" id="eventDate" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none">
+                <input type="text" id="eventTitle" placeholder="일정 명칭 입력" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none">
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+                <button onclick="closeAddEventModal()" class="py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl">취소</button>
+                <button onclick="submitNewEvent()" class="py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl">저장</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 하이퍼 피드백 토스트 알림 메시지 -->
+    <div id="toastMessage" class="opacity-0 pointer-events-none fixed bottom-20 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs px-4 py-3 rounded-full shadow-lg transition-all duration-300 z-50 flex items-center space-x-2">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toastText">성공적으로 처리되었습니다.</span>
+    </div>
+
+    <!-- 자바스크립트 비즈니스 핸들러 -->
+    <script>
+        let hasAdminAccess = false;
+        let selectedCalendarDate = new Date();
+
+        // 1. 실제 주소(gallery)의 내용들을 바로 볼 수 있도록 기획한 갤러리 썸네일 리스트 데이터
+        const galleryList = [
+            {
+                id: 1,
+                title: "자립생활기술훈련 개인 맞춤형 주방 체험 현장",
+                date: "2026-06-12",
+                imageUrl: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=400",
+                link: "http://www.ycil.co.kr/bbs/board.php?bo_table=gallery"
+            },
+            {
+                id: 2,
+                title: "중증장애인 동료 상담가 역량강화 교육 캠프 수료식",
+                date: "2026-05-24",
+                imageUrl: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&q=80&w=400",
+                link: "http://www.ycil.co.kr/bbs/board.php?bo_table=gallery"
+            },
+            {
+                id: 3,
+                title: "2026 문화나들이 파릇파릇한 야외 수목원 힐링 소풍",
+                date: "2026-05-11",
+                imageUrl: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&q=80&w=400",
+                link: "http://www.ycil.co.kr/bbs/board.php?bo_table=gallery"
+            },
+            {
+                id: 4,
+                title: "차별 없는 세상을 여는 권익옹호 및 인권 향상 릴레이",
+                date: "2026-04-29",
+                imageUrl: "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&q=80&w=400",
+                link: "http://www.ycil.co.kr/bbs/board.php?bo_table=gallery"
+            },
+            {
+                id: 5,
+                title: "유관기관 사회적 연대 협약식 체결 세미나 개최",
+                date: "2026-04-15",
+                imageUrl: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=400",
+                link: "http://www.ycil.co.kr/bbs/board.php?bo_table=gallery"
+            },
+            {
+                id: 6,
+                title: "동료지원 옹호 걷기 자립활동 성과 모임 보고회",
+                date: "2026-03-27",
+                imageUrl: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&q=80&w=400",
+                link: "http://www.ycil.co.kr/bbs/board.php?bo_table=gallery"
+            }
+        ];
+
+        // 2. 일정 게시판 로컬 보관소
+        let localEventsList = [
+            { date: "2026-06-11", title: "동료상담가 양성 심화 보수교육" },
+            { date: "2026-06-18", title: "양천 벤처타운 주거개선 정기 위원회" },
+            { date: "2026-06-25", title: "장애인 자립 기술 훈련 3기 설명회" },
+            { date: "2026-07-02", title: "여름맞이 하반기 센터 전략 연찬회" }
+        ];
+
+        // 3. 동료상담 데이터 접수처 (제작자 로그인 후 열람 가능)
+        let counselInvoices = [
+            {
+                id: 1,
+                name: "민수호",
+                phone: "010-3333-2222",
+                content: "서울 신정동에 거주하는 중증 장애인입니다. 자립 전세 자금 융자 및 생활 지원 상담을 정기적으로 받아보고 싶습니다.",
+                time: "2026-06-14 11:32"
+            }
+        ];
+
+        // 4. 자유 게시판 최근 게시글 목록
+        let freeboardPosts = [
+            {
+                id: 1,
+                nickname: "활동보조인",
+                content: "오늘 신정로 267 센터에 다녀왔습니다. 다들 너무 상냥하게 자립생활 상담을 상세히 안배해주셔서 유용했습니다.",
+                date: "2026-06-14 21:05"
+            },
+            {
+                id: 2,
+                nickname: "자립희망",
+                content: "새롭게 단장한 people love CIL 앱으로 일정 확인이 훨씬 편해졌네요. 응원 보냅니다!",
+                date: "2026-06-14 13:40"
+            }
+        ];
+
+        // 페이지 기동 초기화
+        window.addEventListener('DOMContentLoaded', () => {
+            renderGallery();
+            renderCalendarWidget();
+            renderCalendarEvents();
+            renderFreeboardPosts();
+            renderCounselList();
+        });
+
+        // 토스트 피드백 알림창
+        function triggerToast(text) {
+            const toast = document.getElementById('toastMessage');
+            document.getElementById('toastText').innerText = text;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 2500);
+        }
+
+        // 탭 변경
+        function switchTab(tabId) {
+            const list = ['home', 'gallery', 'calendar', 'counsel', 'freeboard'];
+            list.forEach(item => {
+                const sec = document.getElementById(`menu-${item}`);
+                const tabBtn = document.getElementById(`tab-${item}`);
+                if (item === tabId) {
+                    sec.classList.remove('hidden');
+                    tabBtn.classList.add('text-emerald-600', 'font-semibold');
+                    tabBtn.classList.remove('text-slate-400', 'hover:text-slate-600');
+                } else {
+                    sec.classList.add('hidden');
+                    tabBtn.classList.remove('text-emerald-600', 'font-semibold');
+                    tabBtn.classList.add('text-slate-400', 'hover:text-slate-600');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 1. 사진 게시판 렌더링
+        function renderGallery() {
+            const container = document.getElementById('galleryContainer');
+            container.innerHTML = '';
+            
+            galleryList.forEach(item => {
+                const card = document.createElement('a');
+                card.href = item.link;
+                card.target = "_blank";
+                card.className = "bg-slate-50 border border-slate-100 rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between hover:scale-[1.02] transition-transform duration-200 block";
+                card.innerHTML = `
+                    <div class="relative pb-[70%] bg-slate-200">
+                        <img src="${item.imageUrl}" alt="${item.title}" class="absolute inset-0 w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&q=80&w=400'">
+                    </div>
+                    <div class="p-3">
+                        <h4 class="text-xs font-bold text-slate-800 line-clamp-2 leading-snug">${item.title}</h4>
+                        <div class="flex items-center justify-between mt-2.5">
+                            <span class="text-[9px] text-slate-400">${item.date}</span>
+                            <span class="text-[8px] bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded-full font-bold">갤러리</span>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // 2. 일정 게시판 달력 생성 및 스케줄 처리
+        function renderCalendarWidget() {
+            const year = selectedCalendarDate.getFullYear();
+            const month = selectedCalendarDate.getMonth();
+            
+            document.getElementById('calMonthTitle').innerText = `${year}년 ${month + 1}월`;
+            
+            const firstDayIndex = new Date(year, month, 1).getDay();
+            const lastDay = new Date(year, month + 1, 0).getDate();
+            
+            const daysGrid = document.getElementById('calDaysGrid');
+            daysGrid.innerHTML = '';
+            
+            // 첫째 주 공백
+            for (let i = 0; i < firstDayIndex; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'py-2';
+                daysGrid.appendChild(emptyCell);
+            }
+            
+            // 일수 루프
+            for (let day = 1; day <= lastDay; day++) {
+                const dayStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const hasEvent = localEventsList.some(e => e.date === dayStr);
+                
+                const cell = document.createElement('div');
+                cell.className = 'py-2 rounded-xl relative flex flex-col items-center justify-center cursor-pointer hover:bg-slate-800 hover:text-emerald-400 transition-all';
+                cell.innerHTML = `
+                    <span>${day}</span>
+                    ${hasEvent ? `<span class="w-1.5 h-1.5 bg-emerald-400 rounded-full absolute bottom-1"></span>` : ''}
+                `;
+                daysGrid.appendChild(cell);
+            }
+        }
+
+        function shiftMonth(direction) {
+            selectedCalendarDate.setMonth(selectedCalendarDate.getMonth() + direction);
+            renderCalendarWidget();
+            renderCalendarEvents();
+        }
+
+        function renderCalendarEvents() {
+            const container = document.getElementById('calendarEventList');
+            container.innerHTML = '';
+            
+            const year = selectedCalendarDate.getFullYear();
+            const month = selectedCalendarDate.getMonth();
+            const filterPrefix = `${year}-${String(month + 1).padStart(2, '0')}`;
+            
+            const filteredEvents = localEventsList.filter(e => e.date.startsWith(filterPrefix));
+            
+            if (filteredEvents.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">선택하신 달에 기입된 주요일정이 없습니다.</p>`;
+                return;
+            }
+
+            filteredEvents.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+            filteredEvents.forEach(evt => {
+                const dayNum = evt.date.split('-')[2];
+                container.innerHTML += `
+                    <div class="flex items-center space-x-3 p-3 bg-slate-50 border border-slate-100 rounded-2xl shadow-sm">
+                        <div class="bg-emerald-50 text-emerald-700 w-11 h-11 shrink-0 rounded-xl flex flex-col items-center justify-center font-bold">
+                            <span class="text-xs">${dayNum}</span>
+                            <span class="text-[8px] uppercase tracking-wider text-emerald-500">일</span>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-800">${evt.title}</p>
+                            <p class="text-[9px] text-slate-400 mt-0.5">${evt.date}</p>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function openAddEventModal() {
+            document.getElementById('addEventModal').classList.remove('hidden');
+        }
+
+        function closeAddEventModal() {
+            document.getElementById('addEventModal').classList.add('hidden');
+            document.getElementById('eventTitle').value = '';
+            document.getElementById('eventDate').value = '';
+        }
+
+        function submitNewEvent() {
+            const date = document.getElementById('eventDate').value;
+            const title = document.getElementById('eventTitle').value;
+            
+            if (!date || !title) {
+                triggerToast('모든 항목을 입력해주세요.');
+                return;
+            }
+            
+            localEventsList.push({ date, title });
+            closeAddEventModal();
+            renderCalendarWidget();
+            renderCalendarEvents();
+            triggerToast('🗓️ 새로운 일정이 추가 등록되었습니다.');
+        }
+
+        // 3. 동료상담 관리 로직
+        function submitCounselForm(e) {
+            e.preventDefault();
+            const name = document.getElementById('cInputName').value;
+            const phone = document.getElementById('cInputPhone').value;
+            const content = document.getElementById('cInputContent').value;
+            
+            const now = new Date();
+            const formattedTime = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+            const newInvoice = {
+                id: counselInvoices.length + 1,
+                name,
+                phone,
+                content,
+                time: formattedTime
+            };
+
+            counselInvoices.push(newInvoice);
+            document.getElementById('counselForm').reset();
+            renderCounselList();
+            triggerToast('🤝 상담 신청이 보안 안전망에 접수되었습니다.');
+        }
+
+        function renderCounselList() {
+            const listContainer = document.getElementById('adminCounselList');
+            listContainer.innerHTML = '';
+
+            if (!hasAdminAccess) return;
+
+            if (counselInvoices.length === 0) {
+                listContainer.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">접수된 보안 문의 내역이 비어 있습니다.</p>`;
+                return;
+            }
+
+            [...counselInvoices].reverse().forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = "bg-rose-50 border border-rose-100 p-4 rounded-2xl text-xs space-y-1.5";
+                itemDiv.innerHTML = `
+                    <div class="flex justify-between text-[10px] text-slate-400">
+                        <span>상담식별자: ID-${item.id}</span>
+                        <span>접수시간: ${item.time}</span>
+                    </div>
+                    <div class="space-y-0.5">
+                        <p class="font-bold text-slate-800 text-sm">신청자: ${item.name} 님</p>
+                        <p class="text-[11px] text-emerald-600 font-semibold">📞 전화연락처: ${item.phone}</p>
+                    </div>
+                    <p class="bg-white p-3 border border-rose-100 rounded-xl text-slate-700 leading-relaxed text-[11px] mt-1 whitespace-pre-wrap font-medium">
+                        ${item.content}
+                    </p>
+                `;
+                listContainer.appendChild(itemDiv);
+            });
+        }
+
+        // 4. 자유 게시판 비즈니스 로직
+        function toggleWritePostArea() {
+            const form = document.getElementById('writePostForm');
+            form.classList.toggle('hidden');
+        }
+
+        function submitFreeboardPost(e) {
+            e.preventDefault();
+            const nickname = document.getElementById('postNickname').value;
+            const content = document.getElementById('postText').value;
+            
+            const now = new Date();
+            const formattedTime = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+            const newPost = {
+                id: freeboardPosts.length + 1,
+                nickname,
+                content,
+                date: formattedTime
+            };
+
+            freeboardPosts.push(newPost);
+            
+            document.getElementById('writePostForm').reset();
+            toggleWritePostArea();
+            renderFreeboardPosts();
+            triggerToast('📝 소중한 게시글이 자유 게시판에 등록되었습니다.');
+        }
+
+        function renderFreeboardPosts() {
+            const container = document.getElementById('freeboardPostsList');
+            container.innerHTML = '';
+            
+            [...freeboardPosts].reverse().forEach(post => {
+                const postDiv = document.createElement('div');
+                postDiv.className = "bg-white p-4 rounded-2xl border border-slate-100 shadow-sm space-y-2";
+                postDiv.innerHTML = `
+                    <div class="flex items-center space-x-2">
+                        <div class="w-7 h-7 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold flex items-center justify-center">
+                            ${post.nickname.charAt(0)}
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-800">${post.nickname}</p>
+                            <p class="text-[9px] text-slate-400">${post.date}</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed whitespace-pre-wrap font-medium">${post.content}</p>
+                `;
+                container.appendChild(postDiv);
+            });
+        }
+
+        // 5. 제작자 로그인 권한 모달 제어
+        function toggleAdminModal() {
+            if (hasAdminAccess) {
+                hasAdminAccess = false;
+                updateAdminStatusUI();
+                triggerToast('🔒 관리자 접근권한 해제 완료.');
+            } else {
+                document.getElementById('adminModal').classList.toggle('hidden');
+                document.getElementById('adminPassword').value = '';
+                document.getElementById('adminError').classList.add('hidden');
+                document.getElementById('adminPassword').focus();
+            }
+        }
+
+        function submitAdminAuth() {
+            const pass = document.getElementById('adminPassword').value;
+            const errorText = document.getElementById('adminError');
+            
+            if (pass === '1230') {
+                hasAdminAccess = true;
+                updateAdminStatusUI();
+                document.getElementById('adminModal').classList.add('hidden');
+                triggerToast('🔓 보안 인증이 정상 수립되었습니다.');
+            } else {
+                errorText.classList.remove('hidden');
+            }
+        }
+
+        function updateAdminStatusUI() {
+            const icon = document.getElementById('adminLockIcon');
+            const btnText = document.getElementById('adminBtnText');
+            const adminView = document.getElementById('adminCounselView');
+            
+            if (hasAdminAccess) {
+                icon.className = 'fa-solid fa-unlock text-rose-300';
+                btnText.innerText = '인증해제';
+                btnText.className = 'text-rose-200';
+                adminView.classList.remove('hidden');
+            } else {
+                icon.className = 'fa-solid fa-lock text-white';
+                btnText.innerText = '제작자 인증';
+                btnText.className = '';
+                adminView.classList.add('hidden');
+            }
+            renderCounselList();
+        }
+    </script>
+</body>
+</html>
+
+```
